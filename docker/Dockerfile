@@ -8,5 +8,11 @@ RUN bun install --frozen-lockfile
 # Copy the entire application code
 COPY . .
 
-# Expose the port (Porter uses 80)
-EXPOSE 80
+# Railway sets PORT dynamically; default to 3000
+ENV PORT=3000
+
+# Expose the port
+EXPOSE ${PORT}
+
+# Start the app
+CMD ["bun", "run", "start"]

@@ -1,50 +1,98 @@
 @import "tailwindcss";
 @import "./styles/theme.css";
 
-/* Photo appear animation */
+/* Photo entrance */
 @keyframes photo-appear {
-  from {
-    opacity: 0;
-    transform: scale(0.95) translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 .animate-photo-in {
-  animation: photo-appear 0.4s ease-out forwards;
+    animation: photo-appear 0.35s ease-out forwards;
 }
 
-/* Slide down for new items */
+/* Slide down for new list items */
 @keyframes slide-down {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 .animate-slide-down {
-  animation: slide-down 0.3s ease-out forwards;
+    animation: slide-down 0.25s ease-out forwards;
 }
 
-/* Shimmer animation */
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
+/* Fade in */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
-.animate-shimmer {
-  animation: shimmer 2s linear infinite;
+.animate-fade-in {
+    animation: fade-in 0.2s ease-out forwards;
 }
 
-/* Safe area for bottom navigation */
+/* Scale up for modals */
+@keyframes scale-up {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.animate-scale-up {
+    animation: scale-up 0.2s ease-out forwards;
+}
+
+/* Spinner */
+@keyframes spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.animate-spinner {
+    animation: spinner 0.8s linear infinite;
+}
+
+/* Effect selector strip */
+.effect-strip {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+.effect-strip::-webkit-scrollbar {
+    display: none;
+}
+
+/* Photo grid */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+@media (max-width: 640px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+/* Safe area */
 .safe-area-bottom {
-  padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: env(safe-area-inset-bottom);
 }

@@ -1,4 +1,5 @@
 import type { User } from "../session/User";
+import type { EffectId } from "./EffectManager";
 
 export interface StoredPhoto {
   requestId: string;
@@ -8,6 +9,8 @@ export interface StoredPhoto {
   mimeType: string;
   filename: string;
   size: number;
+  /** The glitch effect that was active when this photo was captured */
+  activeEffect: EffectId;
 }
 
 interface SSEWriter {
@@ -18,6 +21,9 @@ interface SSEWriter {
 
 /**
  * PhotoManager — captures, stores, and broadcasts photos for a single user.
+ *
+ * Each photo is tagged with the glitch effect that was active at capture time
+ * so the frontend can apply the correct distortion client-side.
  */
 export class PhotoManager {
   private photos: Map<string, StoredPhoto> = new Map();
@@ -25,10 +31,15 @@ export class PhotoManager {
 
   constructor(private user: User) {}
 
-  /** Capture a photo from the glasses and store + broadcast it */
-  async takePhoto(): Promise<void> {
+  /**
+   * Capture a photo from the glasses and store + broadcast it.
+   * @param activeEffect — the effect to tag on this capture (defaults to user's current effect)
+   */
+  async takePhoto(activeEffect?: EffectId): Promise<void> {
     const session = this.user.appSession;
     if (!session) throw new Error("No active glasses session");
+
+    const effect = activeEffect ?? this.user.effects.getCurrentEffect();
 
     const photo = await session.camera.requestPhoto();
 
@@ -40,12 +51,13 @@ export class PhotoManager {
       mimeType: photo.mimeType,
       filename: photo.filename,
       size: photo.size,
+      activeEffect: effect,
     };
 
     this.photos.set(photo.requestId, stored);
     this.broadcastPhoto(stored);
     console.log(
-      `📸 Photo captured for ${this.user.userId} (${photo.size} bytes)`,
+      `🌀 Photo captured for ${this.user.userId} (${photo.size} bytes, effect: ${effect})`,
     );
   }
 
@@ -59,6 +71,7 @@ export class PhotoManager {
       filename: photo.filename,
       size: photo.size,
       userId: photo.userId,
+      activeEffect: photo.activeEffect,
       base64: base64Data,
       dataUrl: `data:${photo.mimeType};base64,${base64Data}`,
     });

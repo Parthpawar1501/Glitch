@@ -4,6 +4,7 @@ import { TranscriptionManager } from "../manager/TranscriptionManager";
 import { AudioManager } from "../manager/AudioManager";
 import { StorageManager } from "../manager/StorageManager";
 import { InputManager } from "../manager/InputManager";
+import { EffectManager } from "../manager/EffectManager";
 
 /**
  * User — per-user state container.
@@ -31,12 +32,16 @@ export class User {
   /** Button presses and touchpad gestures */
   input: InputManager;
 
+  /** Currently-selected glitch effect and SSE broadcasting */
+  effects: EffectManager;
+
   constructor(public readonly userId: string) {
     this.photo = new PhotoManager(this);
     this.transcription = new TranscriptionManager(this);
     this.audio = new AudioManager(this);
     this.storage = new StorageManager(this);
     this.input = new InputManager(this);
+    this.effects = new EffectManager(this);
   }
 
   /** Wire up a glasses connection — sets up all event listeners */
@@ -44,7 +49,7 @@ export class User {
     this.appSession = session;
     this.transcription.setup(session);
     this.input.setup(session);
-    console.log(`📸 Camera ready for ${this.userId}`);
+    console.log(`🌀 GLITCH ready for ${this.userId}`);
   }
 
   /** Disconnect glasses but keep user alive (photos, SSE clients stay) */
@@ -57,6 +62,7 @@ export class User {
   cleanup(): void {
     this.transcription.destroy();
     this.photo.destroy();
+    this.effects.destroy();
     this.appSession = null;
   }
 }

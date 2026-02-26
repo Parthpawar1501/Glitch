@@ -1,0 +1,72 @@
+{
+  "permissions": [
+    {
+      "type": "CAMERA",
+      "description": "To capture photos through your smart glasses and apply real-time glitch effects"
+    },
+    {
+      "type": "MICROPHONE",
+      "description": "To transcribe your voice for hands-free control of effects and photo capture"
+    }
+  ],
+  "settings": [
+    {
+      "key": "show_live_transcription",
+      "label": "Show Live Transcription",
+      "type": "toggle",
+      "default": true,
+      "description": "Display real-time speech transcription on the glasses"
+    },
+    {
+      "key": "announce_effect_change",
+      "label": "Announce Effect Changes",
+      "type": "toggle",
+      "default": true,
+      "description": "Use text-to-speech to announce effect names when switching"
+    },
+    {
+      "key": "default_effect",
+      "label": "Default Effect",
+      "type": "select",
+      "default": "original",
+      "options": [
+        "original",
+        "pixel-sort",
+        "rgb-shift",
+        "scan-lines",
+        "posterize",
+        "thermal",
+        "edge-glow",
+        "vaporwave",
+        "glitch-blocks",
+        "noise-grain",
+        "kaleidoscope"
+      ],
+      "description": "The glitch effect to start with when the app launches"
+    }
+  ],
+  "tools": [
+    {
+      "name": "take_photo",
+      "description": "Capture a photo with the current glitch effect applied",
+      "parameters": {
+        "effect": {
+          "type": "string",
+          "description": "Optional effect override (e.g. 'thermal', 'vaporwave', 'original')",
+          "required": false
+        }
+      }
+    },
+    {
+      "name": "switch_effect",
+      "description": "Switch to a specific glitch effect by name",
+      "parameters": {
+        "effect": {
+          "type": "string",
+          "description": "The effect ID to switch to",
+          "required": true
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "name": "mentraos-camera-app",
+  "name": "glitch-reality-distortion-engine",
   "version": "1.0.0",
   "type": "module",
   "module": "src/index.ts",
@@ -9,7 +9,7 @@
   },
   "author": "Aryan Farhang",
   "license": "ISC",
-  "description": "Camera app for taking photos with MentraOS",
+  "description": "GLITCH — Reality Distortion Engine for MentraOS. Turn your smart glasses into an artistic perception filter with 11 algorithmic visual effects.",
   "dependencies": {
     "@mentra/react": "2.1.2",
     "@mentra/sdk": "3.0.0-hono.4",

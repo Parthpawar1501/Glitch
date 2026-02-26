@@ -1,11 +1,12 @@
 /**
- * MentraOS Camera App - Fullstack Entry Point
+ * GLITCH — Reality Distortion Engine
+ * Fullstack Entry Point
  *
  * Uses Bun.serve() with HTML imports for the frontend
  * and Hono-based AppServer for the backend + MentraOS SDK.
  */
 
-import { CameraApp } from "./server/CameraApp";
+import { GlitchApp } from "./server/GlitchApp";
 import { api } from "./server/routes/routes";
 import { createMentraAuthRoutes } from "@mentra/sdk";
 import indexHtml from "./frontend/index.html";
@@ -27,13 +28,13 @@ if (!API_KEY) {
   process.exit(1);
 }
 
-console.log("📸 Starting Camera App\n");
+console.log("🌀 Starting GLITCH — Reality Distortion Engine\n");
 console.log(`   Package: ${PACKAGE_NAME}`);
 console.log(`   Port: ${PORT}`);
 console.log("");
 
 // Initialize App (extends Hono via AppServer)
-const app = new CameraApp({
+const app = new GlitchApp({
   packageName: PACKAGE_NAME,
   apiKey: API_KEY,
   port: PORT,
@@ -57,9 +58,10 @@ app.route("/api", api);
 // Start the SDK app (registers SDK routes, checks version)
 await app.start();
 
-console.log(`✅ Camera app running at http://localhost:${PORT}`);
+console.log(`✅ GLITCH running at http://localhost:${PORT}`);
 console.log(`   • Webview: http://localhost:${PORT}`);
 console.log(`   • API: http://localhost:${PORT}/api/health`);
+console.log(`   • Effects: http://localhost:${PORT}/api/effects`);
 console.log("");
 
 // Determine environment
@@ -104,9 +106,9 @@ console.log("");
 
 // Graceful shutdown
 const shutdown = async () => {
-  console.log("\n🛑 Shutting down Camera App...");
+  console.log("\n🛑 Shutting down GLITCH...");
   await app.stop();
-  console.log("👋 Goodbye!");
+  console.log("👋 Reality restored. Goodbye!");
   process.exit(0);
 };
 

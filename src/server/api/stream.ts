@@ -36,6 +36,7 @@ export function photoStream(c: Context) {
           filename: photo.filename,
           size: photo.size,
           userId: photo.userId,
+          activeEffect: photo.activeEffect,
           base64: base64Data,
           dataUrl: `data:${photo.mimeType};base64,${base64Data}`,
         }),
